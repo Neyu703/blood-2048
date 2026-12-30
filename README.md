@@ -1,8 +1,10 @@
 # blood-2048
 
-2048 written in [Blood](https://github.com/anomalyco/blood), compiled to WebAssembly.
+> **This repository has moved to [Neyu703/2048](https://github.com/Neyu703/2048/tree/develop/blood),** together with
+> the other two versions and the whole history. Play at https://neyu703.github.io/2048/blood/.
+> The issues stay here to read.
 
-**Play: https://neyu703.github.io/blood-2048/**
+2048 written in [Blood](https://github.com/anomalyco/blood), compiled to WebAssembly.
 
 Swipe, or use the arrow keys or WASD. `R` starts a new game, `U` undoes the last move, `P` lets the
 solver play, `B` opens the dialog for size and seed.

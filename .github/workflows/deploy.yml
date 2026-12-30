@@ -1,3 +1,4 @@
+# The game lives in https://github.com/Neyu703/2048 now; this only publishes the redirect.
 name: Deploy to GitHub Pages
 
 on:
@@ -12,40 +13,19 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  BLOOD_VERSION: 0.0.26
-  BLOOD_SHA256: 48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6
-
 jobs:
-  build:
+  site:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install the WebAssembly linker
-        run: command -v wasm-ld || { sudo apt-get update && sudo apt-get install -y lld; }
-      - name: Install Blood
-        run: |
-          archive="blood-$BLOOD_VERSION-linux-x86_64.tar.gz"
-          curl -fsSL "https://github.com/anomalyco/blood/releases/download/v$BLOOD_VERSION/$archive" -o "$RUNNER_TEMP/$archive"
-          echo "$BLOOD_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c
-          mkdir "$RUNNER_TEMP/blood"
-          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/blood"
-          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
-      - run: blood pkg fetch
-      - run: blood check
-      - run: blood lint
-      - run: blood test
-      - run: blood run scripts/build.blood
-      - name: Make the site readable
-        run: chmod -R a+rX dist
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: redirect
 
   deploy:
-    needs: build
+    needs: site
     runs-on: ubuntu-24.04
     permissions:
       pages: write
